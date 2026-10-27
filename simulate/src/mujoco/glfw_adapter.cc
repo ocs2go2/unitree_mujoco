@@ -15,6 +15,7 @@
 #include "glfw_adapter.h"
 
 #include <cstdlib>
+#include <cstring>
 #include <utility>
 
 #include <GLFW/glfw3.h>
@@ -49,9 +50,17 @@ GlfwAdapter::GlfwAdapter() {
     mju_error("could not initialize GLFW");
   }
 
+  // Experiment window placement only; preserve physics and rendering settings.
+  const char* monitor_setting = std::getenv("MUJOCO_WINDOW_MONITOR");
+  const bool place_left = monitor_setting && std::strcmp(monitor_setting, "left") == 0;
+
   // multisampling
   Glfw().glfwWindowHint(GLFW_SAMPLES, 4);
-  Glfw().glfwWindowHint(GLFW_VISIBLE, 1);
+  Glfw().glfwWindowHint(GLFW_VISIBLE, place_left ? GLFW_FALSE : GLFW_TRUE);
+  if (place_left) {
+    Glfw().glfwWindowHint(GLFW_FOCUSED, GLFW_FALSE);
+    Glfw().glfwWindowHint(GLFW_FOCUS_ON_SHOW, GLFW_FALSE);
+  }
 
   // get video mode and save
   vidmode_ = *Glfw().glfwGetVideoMode(Glfw().glfwGetPrimaryMonitor());
@@ -62,6 +71,31 @@ GlfwAdapter::GlfwAdapter() {
                                     "MuJoCo", nullptr, nullptr);
   if (!window_) {
     mju_error("could not create window");
+  }
+
+  if (place_left) {
+    int count = 0;
+    GLFWmonitor** monitors = Glfw().glfwGetMonitors(&count);
+    GLFWmonitor* left = Glfw().glfwGetPrimaryMonitor();
+    int left_x = 0, left_y = 0;
+    Glfw().glfwGetMonitorPos(left, &left_x, &left_y);
+    for (int i = 0; i < count; ++i) {
+      int x = 0, y = 0;
+      Glfw().glfwGetMonitorPos(monitors[i], &x, &y);
+      if (x < left_x) {
+        left = monitors[i];
+        left_x = x;
+        left_y = y;
+      }
+    }
+    const GLFWvidmode* mode = Glfw().glfwGetVideoMode(left);
+    int width = 0, height = 0;
+    Glfw().glfwGetWindowSize(window_, &width, &height);
+    // Position before showing to avoid flashing onto the working monitor.
+    // Keep the original window dimensions and render workload.
+    Glfw().glfwSetWindowPos(window_, left_x + (mode->width > width ? (mode->width - width) / 2 : 0),
+                           left_y + (mode->height > height ? (mode->height - height) / 2 : 0));
+    Glfw().glfwShowWindow(window_);
   }
 
   // save window position and size

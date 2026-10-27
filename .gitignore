@@ -4,3 +4,13 @@
 **/log/
 **/install/
 **/.idea
+
+__pycache__/
+
+*.pyc
+
+build/
+
+install/
+
+log/

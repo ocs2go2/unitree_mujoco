@@ -35,6 +35,8 @@ struct Glfw {
   mjGLFW_DECLARE_SYMBOL(glfwGetFramebufferSize);
   mjGLFW_DECLARE_SYMBOL(glfwGetKey);
   mjGLFW_DECLARE_SYMBOL(glfwGetMonitorPhysicalSize);
+  mjGLFW_DECLARE_SYMBOL(glfwGetMonitorPos);
+  mjGLFW_DECLARE_SYMBOL(glfwGetMonitors);
   mjGLFW_DECLARE_SYMBOL(glfwGetMouseButton);
   mjGLFW_DECLARE_SYMBOL(glfwGetPrimaryMonitor);
   mjGLFW_DECLARE_SYMBOL(glfwGetTime);
@@ -53,10 +55,12 @@ struct Glfw {
   mjGLFW_DECLARE_SYMBOL(glfwSetMouseButtonCallback);
   mjGLFW_DECLARE_SYMBOL(glfwSetScrollCallback);
   mjGLFW_DECLARE_SYMBOL(glfwSetWindowMonitor);
+  mjGLFW_DECLARE_SYMBOL(glfwSetWindowPos);
   mjGLFW_DECLARE_SYMBOL(glfwSetWindowRefreshCallback);
   mjGLFW_DECLARE_SYMBOL(glfwSetWindowSizeCallback);
   mjGLFW_DECLARE_SYMBOL(glfwSetWindowTitle);
   mjGLFW_DECLARE_SYMBOL(glfwSetWindowUserPointer);
+  mjGLFW_DECLARE_SYMBOL(glfwShowWindow);
   mjGLFW_DECLARE_SYMBOL(glfwSwapBuffers);
   mjGLFW_DECLARE_SYMBOL(glfwSwapInterval);
   mjGLFW_DECLARE_SYMBOL(glfwTerminate);
