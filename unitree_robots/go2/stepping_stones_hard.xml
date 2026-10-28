@@ -15,24 +15,24 @@
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
   </asset>
 
-  <!-- Hard terrain: 28 x 24 cm stones, 36 cm row pitch, 8 cm gaps. -->
+  <!-- Hard terrain: 26 x 22 cm stones, 36 cm row pitch, 10 cm gaps; top heights 9-13 cm. -->
   <worldbody>
     <light pos="1.8 0 3" dir="0 0 -1" directional="true" />
     <!-- Physical catch floor and height-map surface; excluded from foothold regions by name. -->
     <geom name="non_foothold_floor" type="plane" size="0 0 0.05" material="groundplane" />
     <geom name="start_platform" type="box" pos="0 0 0.05" size="0.65 0.65 0.05" rgba="0.3 0.55 0.35 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_01_left" type="box" pos="0.850 0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_01_right" type="box" pos="0.850 -0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_02_left" type="box" pos="1.210 0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_02_right" type="box" pos="1.210 -0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_03_left" type="box" pos="1.570 0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_03_right" type="box" pos="1.570 -0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_04_left" type="box" pos="1.930 0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_04_right" type="box" pos="1.930 -0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_05_left" type="box" pos="2.290 0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_05_right" type="box" pos="2.290 -0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_06_left" type="box" pos="2.650 0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
-    <geom name="stone_06_right" type="box" pos="2.650 -0.160 0.05" size="0.14 0.12 0.05" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_01_left" type="box" pos="0.850 0.160 0.050" size="0.13 0.11 0.050" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_01_right" type="box" pos="0.850 -0.160 0.055" size="0.13 0.11 0.055" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_02_left" type="box" pos="1.210 0.160 0.060" size="0.13 0.11 0.060" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_02_right" type="box" pos="1.210 -0.160 0.050" size="0.13 0.11 0.050" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_03_left" type="box" pos="1.570 0.160 0.055" size="0.13 0.11 0.055" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_03_right" type="box" pos="1.570 -0.160 0.065" size="0.13 0.11 0.065" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_04_left" type="box" pos="1.930 0.160 0.045" size="0.13 0.11 0.045" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_04_right" type="box" pos="1.930 -0.160 0.055" size="0.13 0.11 0.055" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_05_left" type="box" pos="2.290 0.160 0.060" size="0.13 0.11 0.060" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_05_right" type="box" pos="2.290 -0.160 0.050" size="0.13 0.11 0.050" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_06_left" type="box" pos="2.650 0.160 0.050" size="0.13 0.11 0.050" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
+    <geom name="stone_06_right" type="box" pos="2.650 -0.160 0.055" size="0.13 0.11 0.055" rgba="0.55 0.6 0.7 1" friction="0.8 0.02 0.01" />
     <geom name="finish_platform" type="box" pos="3.60 0 0.05" size="0.75 0.65 0.05" rgba="0.3 0.55 0.35 1" friction="0.8 0.02 0.01" />
   </worldbody>
 </mujoco>
