@@ -1,0 +1,10 @@
+<mujoco>
+  <option timestep="0.002" gravity="0 0 0"/>
+  <worldbody>
+    <body>
+      <joint name="joint" type="hinge" armature="0.1"/>
+      <geom type="capsule" fromto="0 0 0 0 0 0.2" size="0.02" mass="1"/>
+    </body>
+  </worldbody>
+  <actuator><motor joint="joint"/></actuator>
+</mujoco>

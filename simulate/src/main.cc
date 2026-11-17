@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #include <chrono>
+#include <atomic>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -60,6 +61,15 @@ namespace
   // model and data
   mjModel *m = nullptr;
   mjData *d = nullptr;
+  std::atomic<UnitreeSDK2BridgeBase*> synchronizedBridge{nullptr};
+
+  // Called only under sim.mtx on the physics thread.
+  void StepWithSynchronizedPd(mjModel* model, mjData* data) {
+    auto* bridge = synchronizedBridge.load(std::memory_order_acquire);
+    if (bridge) bridge->applyControl();
+    mj_step(model, data);
+    if (bridge) bridge->publishState();
+  }
 
   // control noise variables
   mjtNum *ctrlnoise = nullptr;
@@ -423,7 +433,7 @@ namespace
               sim.speed_changed = false;
 
               // run single step, let next iteration deal with timing
-              mj_step(m, d);
+              StepWithSynchronizedPd(m, d);
               stepped = true;
             }
 
@@ -464,7 +474,7 @@ namespace
                 }
 
                 // call mj_step
-                mj_step(m, d);
+                StepWithSynchronizedPd(m, d);
                 stepped = true;
 
                 // break if reset
@@ -572,6 +582,10 @@ void *UnitreeSdk2BridgeThread(void *arg)
     interface = std::make_unique<Go2Bridge>(m, d);
   }
   
+  if (UnitreeSDK2BridgeBase::synchronizedPd()) {
+    synchronizedBridge.store(interface.get(), std::memory_order_release);
+    std::cout << "SYNC_PD: control before each physics step; state publication after step" << std::endl;
+  }
   while (true)
   {
     sleep(1);

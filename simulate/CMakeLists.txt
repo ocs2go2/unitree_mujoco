@@ -54,3 +54,11 @@ add_executable(unitree_mujoco ${SIM_SRC} src/main.cc)
 target_link_libraries(unitree_mujoco ${SIM_DEPENDENCIES})
 
 add_executable(jstest src/joystick/jstest.cc src/joystick/joystick.cc)
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(simulation_delay_test test/simulation_delay_test.cc)
+  target_include_directories(simulation_delay_test PRIVATE src)
+  target_link_libraries(simulation_delay_test mujoco::mujoco)
+  add_test(NAME simulation_delay_test COMMAND simulation_delay_test
+    "${CMAKE_CURRENT_SOURCE_DIR}/test/delay_model.xml")
+endif()
