@@ -1,6 +1,8 @@
 #pragma once
 
+#include <atomic>
 #include <cmath>
+#include <csignal>
 #include <cstdlib>
 #include <deque>
 #include <stdexcept>
@@ -43,4 +45,20 @@ private:
   std::deque<std::pair<double,T>> pending_;
   T active_{};
 };
+
+// Test-only LowState dropout. Enabled only when UNITREE_MUJOCO_STATE_DROPOUT_SIGNAL=1;
+// each SIGUSR1 toggles whether LowState publication is suppressed. Physics and command
+// application continue, emulating a robot-to-host state link loss.
+namespace dropout_detail {
+inline std::atomic<bool>& flag() { static std::atomic<bool> value{false}; return value; }
+inline void toggle(int) { flag().store(!flag().load()); }
+}
+inline bool stateDropoutSignalEnabled() {
+  const char* value = std::getenv("UNITREE_MUJOCO_STATE_DROPOUT_SIGNAL");
+  return value && std::string(value) == "1";
+}
+inline void installStateDropoutSignal() {
+  if (stateDropoutSignalEnabled()) std::signal(SIGUSR1, dropout_detail::toggle);
+}
+inline bool stateDropoutActive() { return dropout_detail::flag().load(); }
 }  // namespace simulation_delay

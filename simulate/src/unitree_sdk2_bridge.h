@@ -140,6 +140,9 @@ public:
               << " clock=simulation step_ms=" << model->opt.timestep*1000
               << "; command sampled before physics; state captured after physics; local PD uses current q/v"
               << std::endl;
+    simulation_delay::installStateDropoutSignal();
+    if (simulation_delay::stateDropoutSignalEnabled())
+      std::cout << "STATE_DROPOUT_SIGNAL: enabled (SIGUSR1 toggles LowState publication)" << std::endl;
     lowcmd = std::make_shared<LowCmd_t>("rt/lowcmd");
     lowstate = std::make_unique<LowState_t>();
     lowstate->joystick = joystick;
@@ -236,7 +239,13 @@ public:
 
       if (synchronizedPd()) lowstate->msg_.tick() = static_cast<uint32_t>(std::llround(mj_data_->time*1000));
       StateMessage outgoing{};
-      if (state_queue_.update(mj_data_->time, lowstate->msg_, outgoing)) {
+      const bool dropout = simulation_delay::stateDropoutActive();
+      if (dropout != dropout_reported_) {
+        dropout_reported_ = dropout;
+        std::cout << "STATE_DROPOUT: " << (dropout ? "begin" : "end")
+                  << " sim_time=" << mj_data_->time << std::endl;
+      }
+      if (state_queue_.update(mj_data_->time, lowstate->msg_, outgoing) && !dropout) {
         lowstate->msg_ = outgoing;
         lowstate->unlockAndPublish();
       } else {
@@ -278,6 +287,7 @@ public:
 
 private:
   double command_delay_ms_, state_delay_ms_;
+  bool dropout_reported_ = false;
   simulation_delay::Queue<CommandMessage> command_queue_;
   simulation_delay::Queue<StateMessage> state_queue_;
   simulation_delay::Queue<HighMessage> high_queue_;
